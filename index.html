@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1400">
+<title>snap x</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+<style>*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    min-width: 1400px;
+    overflow-x: auto;
+}
+
+.container {
+    width: 1200px ;
+    max-width: none ;
+    margin: 0 auto;
+}
+
+.navbar{
+    width: 100%;
+    height: 80px;
+    background:#fff;
+    padding:15px 0;
+}
+
+.navbar-brand img {
+    width: 140px;
+    height: 50px;
+    display: block;
+}
+
+.nav-box{
+    background:#00cfff;
+    padding:9.5px 35px;
+}
+
+.nav-link{
+    color:#fff ;
+    padding:20px ;
+    font-size:14px;
+    font-weight:600;
+    font-style: italic;
+}
+
+.sign-btn{
+    border:1px solid #4ec0d9;
+    background:#fff;
+    border-radius:8px;
+    padding:10px 22px;
+    color: #4ec0d9 ;
+}
+
+.sign-btn:hover{
+    background:#2f2727;
+}
+
+.hero{
+    position:relative;
+    height:700px;
+    background:url("images/banner-bg.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat: no-repeat;
+}
+
+.overlay{
+    position:absolute;
+}
+
+.hero-content{
+    position:relative;
+    z-index: 2;
+    text-align:center;
+    color:#fff;
+    padding-top:180px;
+}
+
+.hero-content h1{
+   font-size: 50px;
+    font-weight:800;
+}
+
+.hero-content span{
+    color:#00cfff;
+}
+
+.hero-content hr{
+    width:60%;
+    margin:35px auto;
+    opacity: 3;
+}
+
+.hero-content p{
+    max-width:850px;
+    margin:auto;
+    font-size:15px;
+    color:#ddd;
+}
+
+.hero-buttons{
+    margin-top:40px;
+}
+
+.contest-btn{
+    display:inline-block;
+    border:2px solid #fff;
+    color:#fff;
+    text-decoration:none;
+    padding:15px 35px;
+    border-radius:12px;
+    margin-right:20px;
+}
+
+.contest-btn:hover{
+    border:2px solid #1a1010;
+    color:#020101;
+}
+
+.video-btn{
+    color:#fff;
+    text-decoration:none;
+}
+
+.video-btn:hover{
+    color:#150f0f;
+}
+
+.cards-wrapper{
+    position:absolute;
+    bottom:-100px;
+    width:100%;
+    z-index: 10;
+}
+
+.photo-card,
+.center-card{
+    width: 90%;
+    height: 200px;
+    background:#fcfafa;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.photo-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.center-card{
+    padding:30px;
+    min-height:200px;
+    text-align:center;
+}
+
+.center-card h6{
+    color:#00cfff;
+    margin-bottom:25px;
+}
+
+.center-card span{
+    color:#bbd8dd;
+    margin-bottom:20px;
+}
+
+.slider-arrow{
+    position: absolute;
+    top: 49%;
+    width:30px;
+    height:30px;
+    transform: translateY(-50%);
+    z-index: 999;
+    border: 1px solid rgba(0,207,255, 0.4);
+    border-radius:50%;
+    background: #00cfff;
+}
+
+.slider-arrow:hover{
+    border: 1px solid rgb(3, 3, 3);
+}
+
+.left-arrow{
+    left: -27px;
+}
+
+.right-arrow{
+    right: 10px;
+}
+
+.categories-section{
+    background:#fff;
+    padding:200px 0;
+}
+
+.sub-title{
+    color:#9beaf8;
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    margin-bottom:10px;
+}
+
+.section-header h2{
+    font-size:25px;
+    font-weight:700;
+    color:#222;
+}
+
+.section-header h2 span{
+    color:#19c6f4;
+}
+
+.discover-btn{
+    background:#19c6f4;
+    color:#fff;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:10px;
+    font-size:14px;
+}
+
+.discover-btn:hover{
+   color: #150f0f;
+   border: 1px solid #150f0f;
+}
+
+.contest-card{
+    border:1px solid #dcd7d7;
+    border-radius:20px;
+    padding:20px;
+    background:#fff;
+    height:100%;
+}
+
+.card-heading{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.icon-box{
+    width:50px;
+    height:50px;
+    background:#ebe5e5;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.icon-box img{
+    max-width:300px;
+    max-height:25px;
+    margin:20px;
+    position:relative;
+}
+
+.card-heading h6{
+    font-size:17px;
+    margin-bottom:5px;
+}
+
+.card-heading p{
+    color:#999;
+    font-size: 12px;
+}
+
+.card-heading span{
+    color:#19c6f4;
+    border: 1px solid #d1d1d1;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.contest-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.contest-card button{
+    width:100%;
+    height:40px;
+    border:1px solid #d9edf2;
+    background:#fff;
+    color:#19c6f4;
+    border-radius:12px;
+    font-weight:600;
+}
+
+.contest-card button:hover{
+    background:#19c6f4;
+    color:#fff;
+}
+
+.winners-section{
+    margin-top: -120px;
+    padding:100px 0;
+    background:url(images/closed-bg.jpg);
+}
+
+.sub-heading{
+    color:#7ad7f6;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:10px;
+
+}
+
+.section-title h2{
+    font-size:28px;
+    font-weight:700;
+    color:#222;
+}
+
+.section-title h2 span{
+    color:#1ec8f5;
+}
+
+.winner-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    margin-top: -30px;
+}
+
+.winner-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+
+}
+
+.winner-info{
+    display:flex;
+    justify-content:space-between;
+    padding:25px;
+}
+
+.winner-info h5{
+    font-size:15px;
+    font-weight:700;
+    color:#333;
+}
+
+.winner-info p{
+    color:#999;
+    margin-top:5px;
+    font-size: 12px;
+}
+
+.open-btn{
+    display:inline-block;
+    padding:10px 30px;
+    border:1px solid #7ad7f6;
+    border-radius:12px;
+    color:#1ec8f5;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.open-btn:hover{
+    background:#1ec8f5;
+    color:#fff;
+}
+
+.pricing-section{
+    padding:100px 0;
+    background:#fff;
+}
+
+.section-heading p{
+    color:#7dd8f4;
+    font-size:15px;
+    font-weight:700;
+}
+
+.section-heading h2{
+    font-size:28px;
+    font-weight:700;
+}
+
+.section-heading span{
+    color:#20c8f5;
+}
+
+.pricing-card{
+    background:#fff;
+    border:1px solid #f1f1f1;
+    border-radius:25px;
+    text-align:center;
+    padding:40px 30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+    height:100%;
+}
+
+.pricing-card img{
+    width:230px;
+    height:160px;
+    object-fit:contain;
+    margin-bottom:20px;
+}
+
+.pricing-card h3{
+    font-size:20px;
+    font-weight:700;
+    
+}
+
+.pricing-card hr{
+    margin:20px 0;
+}
+
+.pricing-card ul{
+    list-style:none;
+    padding:5px;
+}
+
+.pricing-card ul li{
+    color:#42c2e6;
+    margin:8px 0;
+}
+
+
+.plan-list li.active{
+    color:hsl(193, 13%, 87%);
+    font-weight:600;
+    text-decoration: line-through;
+}
+
+.pricing-card h1{
+    color:#20c8f5;
+    font-size:25px;
+    font-weight: 700;
+    margin:10px 0;
+}
+
+.pricing-card a{
+    display:inline-block;
+    border:1px solid #20c8f5;
+    padding:10px 30px;
+    border-radius:12px;
+    color:#20c8f5;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.pricing-card a:hover{
+    background:#20c8f5;
+    color:#fff;
+}
+
+.footer-section{
+    background:#18c6f5;
+    padding:25px;
+    text-align:center;
+}
+
+.footer-section p{
+    color:#fff;
+    margin:0;
+}</style>
+</head>
+<body>
+<nav  class="navbar navbar-expand-lg ">
+    <div class="container">
+
+        <a class="navbar-brand" href="#">
+           <img src="images/logo.png" alt="logo">
+        </a>
+
+        <div class="collapse navbar-collapse justify-content-center">
+
+            <ul class="navbar-nav nav-box">
+
+                <li class="nav-item">
+                    <a class="nav-link " href="#">HOME</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">PHOTOS & VIDEOS</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">CATEGORIES</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">USERS</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <button class="sign-btn">
+           👤 Sign In / Up
+        </button>
+
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <h1>
+                Enter a world of
+                <span>Photos</span>
+                &
+                Amazing
+                <br>
+                <span>Awards</span>
+            </h1>
+
+            <hr>
+
+            <p>
+                SnapX Photography is a professional website template with
+                5 different HTML pages for maximum customization.It is free for commerical usage.This Bootstrap v5.1.3 CSS layout is provided by TemplatesMo Free CSS Templates. 
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#" class="contest-btn">
+                    Explore SnapX Contest
+                </a>
+
+                <a href="#" class="video-btn">
+                    ▶ Watch Our Video Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="cards-wrapper">
+
+        <div class="container position-relative">
+
+          <button class="slider-arrow left-arrow">
+             &lt;
+          </button>
+           <button class="slider-arrow right-arrow">
+               &gt;
+           </button>
+            <div class="row  align-items-center">
+
+                <div class="col-4">
+
+                    <div class="photo-card">
+                        <img src="images/featured-03.jpg" alt="">
+                    </div>
+
+                </div>
+
+                <div class="col-4 ">
+
+                    <div class="center-card">
+
+                        <h6>Walk In The Nature ★★★★★ <span>(4.5)</span></h6>
+
+                        <p class="blod">Contest Winner:<span>Thomas Eddy</span></p>
+
+                        <p>Contest Author: <span>Cengiz Sal</span></p>
+
+                        <p>Awards: <span>$8,400 + Canon EOS R1</span></p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-4">
+
+                    <div class="photo-card">
+                        <img src="images/featured-02.jpg" alt="">
+                    </div>
+
+                </div>
+            </div>
+ 
+        </div>
+
+    </div>
+
+</section>
+
+<section class="categories-section">
+
+    <div class="container">
+
+        <div class="section-header d-flex justify-content-between align-items-center">
+
+            <div>
+                <p class="sub-title">OUR CATEGORIES</p>
+
+                <h2>
+                    Check Out
+                    <span>Popular</span>
+                    Contest
+                    <span>Categories</span>
+                </h2>
+            </div>
+
+            <a href="#" class="discover-btn">
+                Discover All Categories
+            </a>
+
+        </div>
+
+        <div class="row mt-5 g-2">
+
+            <div class=" col-3">
+                <div class="contest-card">
+
+                    <div class="card-heading">
+
+                        <div class="icon-box">
+                            <img src="images/icon-01.png" alt="">
+                        </div>
+
+                        <div>
+                            <h6>Nature Pic Contest</h6>
+                            <p><span>126</span> Available Contests</p>
+                        </div>
+
+                    </div>
+
+                    <img src="images/popular-01.png">
+
+                    <button>
+                        Browse Nature Pic Contests
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="col-3 ">
+                <div class="contest-card">
+
+                    <div class="card-heading">
+
+                        <div class="icon-box">
+                            <img src="images/icon-02.png" alt="">
+                        </div>
+
+                        <div>
+                            <h6>Random Pic Contest</h6>
+                            <p><span>116</span> Available Contests</p>
+                        </div>
+
+                    </div>
+
+                    <img src="images/popular-02.png">
+
+                    <button>
+                        Browse Random Pic Contests
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="col-3">
+                <div class="contest-card">
+
+                    <div class="card-heading">
+
+                        <div class="icon-box">
+                            <img src="images/icon-03.png" alt="">
+                        </div>
+
+                        <div>
+                            <h6>Portrait Pic Contest</h6>
+                            <p><span>164</span> Available Contests</p>
+                        </div>
+
+                    </div>
+
+                    <img src="images/popular-03.png">
+
+                    <button>
+                        Browse Portrait Pic Contests
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="col-3 ">
+                <div class="contest-card">
+
+                    <div class="card-heading">
+
+                        <div class="icon-box">
+                            <img src="images/icon-04.png" alt="">
+                        </div>
+
+                        <div>
+                            <h6>Space Pic Contest</h6>
+                            <p><span>135</span> Available Contests</p>
+                        </div>
+
+                    </div>
+
+                    <img src="images/popular-01.png">
+
+                    <button>
+                        Browse Space Pic Contests
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="winners-section">
+
+    <div class="container">
+
+        <div class="section-title text-center">
+
+            <p class="sub-heading">
+                CLOSED PHOTOGRAPHY CONTESTS
+            </p>
+
+            <h2>
+                <span>Previous Contests</span>
+                With Handpicked
+                <span>Winners</span>
+            </h2>
+
+        </div>
+
+        <div class="row g-3 mt-5">
+
+            <div class="col-4">
+
+                <div class="winner-card">
+
+                    <img src="images/closed-02.jpg" alt="">
+
+                    <div class="winner-info">
+
+                        <div>
+                            <h5>96 Participants</h5>
+                            <p>Number Of Artists</p>
+                        </div>
+
+                        <div>
+                            <h5>410 Pictures</h5>
+                            <p>Submitted Pics</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+           
+            <div class="col-4">
+
+                <div class="winner-card">
+
+                    <img src="images/closed-03.jpg" alt="">
+
+                    <div class="winner-info">
+
+                        <div>
+                            <h5>74 Participants</h5>
+                            <p>Number Of Artists</p>
+                        </div>
+
+                        <div>
+                            <h5>284 Pictures</h5>
+                            <p>Submitted Pics</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+            <div class="col-4">
+
+                <div class="winner-card">
+
+                    <img src="images/closed-01.jpg" alt="">
+
+                    <div class="winner-info">
+
+                        <div>
+                            <h5>88 Participants</h5>
+                            <p>Number Of Artists</p>
+                        </div>
+
+                        <div>
+                            <h5>320 Pictures</h5>
+                            <p>Submitted Pics</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+
+            <a href="#" class="open-btn">
+                Browse Open Contests
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="pricing-section">
+
+    <div class="container">
+
+        <div class="text-center section-heading">
+
+            <p>OUR PRICING</p>
+
+            <h2>
+                Photography
+                <span>Contest Plans</span>
+                And Price
+                <span>Awards</span>
+            </h2>
+
+        </div>
+
+        <div class="row g-3 mt-5">
+
+            <div class="col-4">
+
+                <div class="pricing-card">
+
+                    <img src="images/pricing-01.jpg" alt="">
+
+                    <h3>Basic Plan</h3>
+
+                    <hr>
+
+                    <ul class="plan-list">
+                        <li >Lorem Ipsum Dolores Sonte</li>
+                        <li >Songe Lorem Ipsum Dol</li>
+                        <li >Matrios Venga Heptuss</li>
+                        <li class="active">Denen Soreche Kog</li>
+                        <li class="active">Digital Photography Awards</li>
+                    </ul>
+
+                    <h1>$25 USD</h1>
+
+                    <a href="#">Choose This Plan</a>
+
+                </div>
+
+            </div>
+
+            <div class="col-4">
+
+                <div class="pricing-card">
+
+                    <img src="images/pricing-02.jpg" alt="">
+
+                    <h3>Standard Plan</h3>
+
+                    <hr>
+
+                    <ul class="plan-list">
+                        <li>Lorem Ipsum Dolores Sonte</li>
+                        <li>Songe Lorem Ipsum Dol</li>
+                        <li>Matrios Venga Heptuss</li>
+                        <li>Denen Soreche Kog</li>
+                        <li class="active">Digital Photography Awards</li>
+                    </ul>
+
+                    <h1>$45 USD</h1>
+
+                    <a href="#">Choose This Plan</a>
+
+                </div>
+
+            </div>
+
+            <div class="col-4">
+
+                <div class="pricing-card">
+
+                    <img src="images/pricing-03.jpg" alt="">
+
+                    <h3>Advanced Plan</h3>
+
+                    <hr>
+
+                    <ul>
+                        <li>Lorem Ipsum Dolores Sonte</li>
+                        <li>Songe Lorem Ipsum Dol</li>
+                        <li>Matrios Venga Heptuss</li>
+                        <li>Denen Soreche Kog</li>
+                        <li>Digital Photography Awards</li>
+                    </ul>
+
+                    <h1>$85 USD</h1>
+
+                    <a href="#">Choose This Plan</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer-section">
+    <p>
+        Copyright © 2022 SnapX Photo Contest Co., Ltd.
+        All rights reserved. Design: TemplateMo
+    </p>
+</footer>
+</body>
+</html>
